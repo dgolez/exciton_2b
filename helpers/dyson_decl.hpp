@@ -72,7 +72,7 @@ public:
 	double mix_;
 	bool use_omp_;
 	CFUNC gph_;
-	GREEN G_,G0_,G0Sigma_,SigmaG0_,Sigma_,chi_,P_,VP_,PV_,W_,D0_,D_,Pph_,D0Pph_,PphD0_;
+	GREEN G_,G0_,G0Sigma_,SigmaG0_,Sigma_,chi_,P_,VP_,PV_,W_,D0_,D_,Dbare_,Pph_,D0Pph_,PphD0_;
 	
 	kpoint_green(void);
     kpoint_green(int nt,int ntau,int size,double beta,double h,double kk,LATTICE &latt,double mu,CFUNC &omega,CFUNC &g,double mix,int migdal=0);

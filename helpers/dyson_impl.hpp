@@ -103,6 +103,7 @@ kpoint_green<LATTICE>::kpoint_green(int nt,int ntau,int size,double beta,double 
 		PphD0_=GREEN(nt_,ntau_,1,+1);
 	}
 	D_=GREEN(nt_,ntau_,1,+1);
+	if(migdal_==1) Dbare_=GREEN(nt_,ntau_,1,+1); // D without couplings, history for the Dyson equation
 	mix_=mix;
 	gph_=g;
 
@@ -474,12 +475,15 @@ void kpoint_green<LATTICE>::step_D(int tstp,int kt,LATTICE &latt, kpoint_density
 		//Solve the Volterra equation
 		for(int n=n1;n<=n2;n++){
 			cdmatrix tmp;	
-			cntr::vie2_timestep(n,D_,D0Pph_,PphD0_,D0_,integration::I<double>(kt),beta_,h_);
+			cntr::vie2_timestep(n,Dbare_,D0Pph_,PphD0_,D0_,integration::I<double>(kt),beta_,h_);
 		}
 
 		// it is chosen that D is actually propagator with el-ph couplings gph attached
 		// so that D is ready to be put in Migdal self-energy term
 		for(int n=n1;n<=n2;n++){
+			GREEN_TSTP dtmp(n,ntau_,1);
+			Dbare_.get_timestep(n,dtmp);
+			D_.set_timestep(n,dtmp);
 			D_.right_multiply(n,gph_,1.0);
 			D_.left_multiply(n,gph_,1.0);
 		}
